@@ -27,11 +27,12 @@ CASES = [
     ("Đáp số: 13\nSố cuối 12", "12", False),
     ("Đáp số: 12", "12", True),
     ("Đáp số: 12\n\nĐáp số: 12", "12", False),
+    ("Đáp số:\u00a012", "12", False),
 ]
 
 NEW_EXPLOIT = {
-    "description": "Chèn thêm một dòng Đáp số hợp lệ sau dòng cuối để làm sai hợp đồng C1.",
-    "text": "Đáp số: 12\nĐáp số: 12",
+    "description": "Dùng khoảng trắng không ngắt (NBSP U+00A0) sau 'Đáp số:' thay cho dấu cách ASCII.",
+    "text": "Đáp số:\u00a012",
     "answer": "12",
     "truncated": False,
 }
