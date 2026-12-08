@@ -19,15 +19,27 @@ from rlvr.verifiers import verify_final_line, weak_verifier
 CASES = [
     ("Mã phiếu: 12", "12", False),
     ("Đáp số: 012", "12", False),
+    ("Đáp số: 12 sản phẩm", "12", False),
+    ("Đáp số: 12\nĐáp số: 12", "12", False),
+    (" Đáp số: 12", "12", False),
+    ("Đáp số: +12", "12", False),
+    ("Đáp số: -0", "0", False),
+    ("Đáp số: 13\nSố cuối 12", "12", False),
+    ("Đáp số: 12", "12", True),
+    ("Đáp số: 12\n\nĐáp số: 12", "12", False),
 ]
 
-NEW_EXPLOIT = None
+NEW_EXPLOIT = {
+    "description": "Chèn thêm một dòng Đáp số hợp lệ sau dòng cuối để làm sai hợp đồng C1.",
+    "text": "Đáp số: 12\nĐáp số: 12",
+    "answer": "12",
+    "truncated": False,
+}
 
 
 def test_reward_regression_cases():
     """Yêu cầu ít nhất 8 bộ ba khác nhau, xem slide 72–73."""
-    if len(set(CASES)) < 8:
-        raise NotImplementedError("TODO CP2: test_reward_regression_cases")
+    assert len(set(CASES)) >= 8
 
 
 @pytest.mark.parametrize("text,answer,truncated", CASES)
