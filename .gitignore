@@ -11,7 +11,7 @@ __pycache__/
 .manifest.lock
 *.bundle
 *.zip
-
+LAB_PROGRESS.md
 # Output smoke, không nộp
 results/own/smoke/
 adapters/smoke/
